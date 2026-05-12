@@ -1,0 +1,183 @@
+/* Global styles */
+:root{
+  --bg: linear-gradient(135deg, #f8f4ff 0%, #f0fff7 100%);
+  --accent: rgba(255,255,255,0.5);
+  --glass: rgba(255,255,255,0.25);
+  --soft-1: rgba(220,100,140,0.65);
+  --soft-2: rgba(100,180,240,0.65);
+  --soft-3: rgba(120,220,150,0.65);
+  --card-radius: 16px;
+  --shadow: 0 8px 30px rgba(20,20,30,0.08);
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+
+/* Login page */
+body.login-page{
+  background: radial-gradient(circle at 10% 20%, #e8d4ff 0%, transparent 12%),
+              radial-gradient(circle at 90% 80%, #d4f0ff 0%, transparent 14%),
+              #e8f4ff;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  overflow:hidden;padding:40px 20px;
+}
+
+.bubble-bg{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;bottom:-200px;border-radius:50%;filter:blur(10px);opacity:.85;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 40%),
+              linear-gradient(135deg,var(--soft-1),var(--soft-2));
+  width:var(--size);height:var(--size);left:var(--left);animation:floatUp 8s linear infinite;
+  animation-delay:var(--delay);mix-blend-mode:screen}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.9)}
+  50%{transform:translateY(-180vh) translateX(20px) scale(1.05)}
+  100%{transform:translateY(-360vh) scale(.9)}
+}
+
+.login-card{
+  position:relative;z-index:2;max-width:420px;width:100%;padding:28px;border-radius:20px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.45));
+  box-shadow:var(--shadow);backdrop-filter: blur(10px);
+  border:1px solid rgba(255,255,255,0.35);
+}
+
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.logo-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#fff6f8,#eef9ff);box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+h1{margin:0;font-size:20px;color:#333}
+form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+input{padding:12px;border-radius:12px;border:1px solid rgba(20,20,30,0.06);outline:none;background:rgba(255,255,255,0.85)}
+label{font-size:13px;color:#555}
+.actions{display:flex;justify-content:flex-end;margin-top:8px}
+.small{font-size:12px;color:#666;opacity:.9}
+.login-footer{position:relative;z-index:1;margin-top:12px;color:#666}
+
+/* Weather page */
+body.weather-page{min-height:100vh;background:linear-gradient(180deg,#dfefff,#f6f5ff);color:#123}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+.topbar.small{padding:12px 22px}
+.brand{font-weight:600;font-size:18px}
+.top-right{display:flex;align-items:center;gap:12px}
+.datetime{font-size:14px;color:#2b2b36;background:rgba(255,255,255,0.6);padding:6px 10px;border-radius:10px;backdrop-filter:blur(6px)}
+.profile img{border-radius:50%;width:40px;height:40px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+
+.weather-main{padding:28px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;width:100%;max-width:1000px}
+.weather-box{background:linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));padding:20px;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,0.03)}
+.weather-box h2{margin:0 0 8px 0}
+.big{font-size:28px;margin:2px 0}
+.small-list{margin:8px 0 0 16px}
+.controls{display:flex;gap:12px;width:100%;max-width:1000px;justify-content:flex-end}
+
+/* Buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none;color:inherit;border:0;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,#ffb6c1,#cfe7ff);color:#103348;font-weight:600}
+.btn.secondary{background:linear-gradient(90deg,#ffd6a5,#d7f6e9);color:#08313a;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 14px}
+
+/* Tips page */
+.tips-page{min-height:100vh;background:linear-gradient(180deg,#fff7fb,#f2fff7);}
+.tips-main{padding:28px;display:flex;justify-content:center}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;width:100%;max-width:1000px}
+.tip-card{background:linear-gradient(180deg,#ffffff,#fffaf0);padding:20px;border-radius:12px;box-shadow:var(--shadow);border-left:6px solid #ffd6e0}
+.tip-card.alt{background:linear-gradient(180deg,#f7fff9,#f0f7ff);border-left-color:#bfe8ff}
+.tip-card h3{margin-top:0}
+.tip-card p{color:#444}
+
+/* Logout page */
+.logout-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(180deg,#f4f9ff,#fffdf6)}
+.logout-card{max-width:520px;padding:28px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(245,245,255,0.85));box-shadow:var(--shadow);text-align:center}
+
+/* Responsive tweaks */
+@media(min-width:900px){.login-card{transform:translateY(-10px)}}
+@media(max-width:520px){.brand{font-size:16px}.controls{justify-content:center}}
+
+/* Weather effect animations */
+.weather-effect{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* Rain effect */
+.rain-drop{position:absolute;width:2px;height:15px;background:rgba(100,150,200,0.6);animation:fall 1s linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-100vh);opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(100vh);opacity:0}
+}
+
+/* Sunny effect - increase brightness */
+body.weather-page.sunny-weather{filter:brightness(1.15) contrast(1.1)}
+
+/* Cloudy effect - soft grey theme */
+body.weather-page.cloudy-weather{filter:brightness(0.95) saturate(0.85)}
+
+/* Rainy effect - darker */
+body.weather-page.rainy-weather{filter:brightness(0.9) saturate(0.8)}
+
+/* Thunderstorm effect - very dark */
+body.weather-page.storm-weather{filter:brightness(0.75) saturate(0.7)}
+
+/* Snow effect - bright, desaturated */
+body.weather-page.snow-weather{filter:brightness(1.1) saturate(0.6)}
+
+/* Schedule page table styling */
+.schedule-page{
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.schedule-main{
+  flex: 1;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.schedule-table{
+  width: 100%;
+  max-width: 1000px;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.schedule-table thead{
+  background: linear-gradient(135deg, #a8d5e2 0%, #c8a8e2 100%);
+  color: white;
+  font-weight: 700;
+}
+
+.schedule-table th{
+  padding: 18px 15px;
+  text-align: left;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.schedule-table tbody tr{
+  border-bottom: 1px solid #e8e8e8;
+  transition: background-color 0.2s;
+}
+
+.schedule-table tbody tr:hover{
+  background-color: rgba(200, 168, 226, 0.08) !important;
+}
+
+.schedule-table td{
+  padding: 16px 15px;
+}
+
+.schedule-table tbody tr:nth-child(odd){
+  background-color: rgba(220, 180, 220, 0.06);
+}
+
+.schedule-table tbody tr:last-child{
+  border-bottom: none;
+}
+

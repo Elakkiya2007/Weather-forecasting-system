@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather — Now</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="weather-page">
+  <div id="weatherEffect" class="weather-effect"></div>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="brand">🌤️ Weather</div>
+      <div id="locationInfo" style="font-size:14px;color:#264;opacity:0.95;display:flex;gap:10px;align-items:center"> 
+        <span id="locCity">🏙️ —</span>
+        <span id="locCountry">🏳️ —</span>
+        <span id="locContinent">🌍 —</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <div id="datetime" class="datetime">--</div>
+      <div class="profile"> <img src="https://via.placeholder.com/40" alt="profile"/></div>
+    </div>
+  </header>
+
+  <main class="weather-main">
+    <div class="search-area" style="width:100%;max-width:1000px;display:flex;gap:12px;align-items:center;margin-bottom:10px">
+      <form id="searchForm" style="flex:1;display:flex;gap:8px">
+        <input id="searchCity" placeholder="Search city, e.g. London" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)" />
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <button id="detectBtn" class="btn ghost">Detect Location</button>
+    </div>
+
+    <section class="weather-grid">
+      <article class="weather-box">
+        <h2>🌡️ Current</h2>
+        <p class="big">22°C</p>
+        <p>Sunny</p>
+      </article>
+
+      <article class="weather-box">
+        <h2>📅 Today</h2>
+        <p class="big">High 24°C / Low 16°C</p>
+        <p>Light breeze</p>
+      </article>
+
+      <article class="weather-box">
+        <h2>📊 Details</h2>
+        <p class="big">Wind & Humidity</p>
+        <ul class="small-list">
+          <li>🌬️ Wind</li>
+          <li>💧 Humidity</li>
+          <li>🔽 Pressure</li>
+          <li>📍 Location</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="controls">
+      <a id="nextBtn" class="btn secondary" href="tips.html">Next →</a>
+      <a class="btn ghost" href="index.html">Logout</a>
+    </div>
+  </main>
+
+  <script>
+    // live date/time (optional JS per requirements)
+    function updateDateTime(){
+      const el = document.getElementById('datetime');
+      const now = new Date();
+      const opts = { weekday: 'short', month: 'short', day: 'numeric' };
+      el.textContent = now.toLocaleDateString(undefined, opts) + ' ' + now.toLocaleTimeString();
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // Store current temp and update Next button link
+    window.currentTemp = 22; // default
+    window.addEventListener('load', ()=>{
+      const btn = document.getElementById('nextBtn');
+      if(window.currentTemp !== undefined && btn){
+        btn.href = `tips.html?temp=${Math.round(window.currentTemp)}`;
+      }
+    });
+  </script>
+  <script src="js/weather.js"></script>
+</body>
+</html>

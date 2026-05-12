@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sky Sense — Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+  <div class="bubble-bg">
+    <div class="bubble" style="--size:120px; --left:10%; --delay:0s;"></div>
+    <div class="bubble" style="--size:80px;  --left:25%; --delay:1s;"></div>
+    <div class="bubble" style="--size:100px; --left:40%; --delay:.5s;"></div>
+    <div class="bubble" style="--size:140px; --left:60%; --delay:1.6s;"></div>
+    <div class="bubble" style="--size:70px;  --left:75%; --delay:0.3s;"></div>
+    <div class="bubble" style="--size:160px; --left:85%; --delay:2s;"></div>
+  </div>
+
+  <main class="login-card">
+    <div class="logo">
+      <div class="logo-circle">🌞</div>
+      <h1>Welcome to Sky Sense</h1>
+    </div>
+
+    <form id="loginForm" action="weather.html" method="get">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" placeholder="Your name" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Password" required>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Login</button>
+      </div>
+
+      <p class="small">Demo credentials: user / pass</p>
+    </form>
+  </main>
+
+  <footer class="login-footer">
+    <p>Sky Sense — Your Weather Companion</p>
+  </footer>
+</body>
+</html>
